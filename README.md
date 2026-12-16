@@ -102,6 +102,11 @@ JSPluginsServer = http://wps-tool.example.com/wps-office-tool/jsplugins.xml
 
 > 不同版本 WPS（尤其个人版）对 `oem.ini` 加载方式可能有限制，请以 WPS 官方最新的加载项发布/部署说明为准。也可通过 WPS 官方 `wpsjs` 工具或 WPS 加载项发布渠道上架分发。
 
+> 以上开发模式未测试，仅为官方公布方式，实际开发方式为：
+> 1. 在任意目录执行wpsjs create cardid2，选择电子表格-无技术栈，创建一个插件
+> 2. 将dist目录中产物覆盖至cardid2目录中
+> 3. cd cardid2进入目录，执行wpsjs debug即可开始调试
+
 ### 开发调试
 
 1. 全局安装 WPS 官方工具包：
