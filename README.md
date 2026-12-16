@@ -114,6 +114,7 @@ JSPluginsServer = http://wps-tool.example.com/wps-office-tool/jsplugins.xml
 > 1. 在任意目录执行wpsjs create cardid2，选择电子表格-无技术栈，创建一个插件
 > 2. 将dist目录中产物覆盖至cardid2目录中
 > 3. cd cardid2进入目录，执行wpsjs debug即可开始调试
+> 4. 测试无问题后，执行wpsjs build --exe即可生成当前releases产物
 
 ### 开发调试
 
