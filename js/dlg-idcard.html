@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <title>身份证工具</title>
+    <link rel="stylesheet" href="../css/dialog.css">
+</head>
+<body>
+<div class="dlg-head">
+    <div>
+        <span class="dlg-title">身份证工具</span>
+        <span class="dlg-sub">提取生日与性别</span>
+    </div>
+</div>
+
+<div class="dlg-body">
+    <div class="stages">
+        <!-- 第一段：本表源 -->
+        <section class="stage">
+            <div class="stage-head">
+                <span class="stage-num">1</span>
+                <span class="stage-title">身份证号</span>
+            </div>
+
+            <div class="field">
+                <div class="field-label" id="lblSrc" data-tip="点击「选择」按钮，在表格中点选/拖拽身份证号区域（可点列头选整列）">区域</div>
+                <div class="field-main">
+                    <div class="btn-row">
+                        <input class="field-input" id="srcAddress" type="text" readonly placeholder="点「选择」后在表格中点选/拖拽" />
+                        <button class="btn btn--blue" id="btnPickSrc" data-tip="用原生区域选择器点选/拖拽">选择</button>
+                    </div>
+                </div>
+            </div>
+
+            <div class="field">
+                <div class="field-label" id="lblPreview" data-tip="选择源区域后显示第一格的解析结果">首个预览</div>
+                <div class="field-main">
+                    <div class="field-value field-value--muted" id="previewText">—</div>
+                </div>
+            </div>
+        </section>
+
+        <span class="stage-arrow">
+            <svg width="22" height="12" viewBox="0 0 22 12" aria-hidden="true">
+                <path d="M1 6 H15" stroke="currentColor" stroke-width="1.4" fill="none" stroke-linecap="round"/>
+                <path d="M15 1.5 L21 6 L15 10.5 Z" fill="currentColor"/>
+            </svg>
+        </span>
+
+        <!-- 第二段：本表目标 -->
+        <section class="stage stage--focus">
+            <div class="stage-head">
+                <span class="stage-num">2</span>
+                <span class="stage-title">生成至</span>
+            </div>
+
+            <div class="field">
+                <div class="field-label" id="lblTgt" data-tip="点击「选择」按钮，在表格中点选/拖拽目标单元格/列（可选整列）">目标单元格</div>
+                <div class="field-main">
+                    <div class="btn-row">
+                        <input class="field-input" id="tgtAddress" type="text" readonly placeholder="点「选择」后在表格中点选/拖拽" />
+                        <button class="btn btn--blue" id="btnPickTgt" data-tip="用原生区域选择器点选/拖拽">选择</button>
+                    </div>
+                </div>
+            </div>
+
+            <div class="field">
+                <div class="field-label" id="lblField" data-tip="每次只填充一项，目标选单列即可；预览仍同时显示两项">填充内容</div>
+                <div class="field-main">
+                    <div class="btn-row">
+                        <label class="control"><input type="radio" name="fillField" id="radBirthday" value="birthday" checked><span>生日</span></label>
+                        <label class="control"><input type="radio" name="fillField" id="radGender" value="gender"><span>性别</span></label>
+                    </div>
+                </div>
+            </div>
+
+            <div class="field" id="fieldFormat">
+                <div class="field-label">生日格式</div>
+                <div class="field-main">
+                    <select id="selFormat">
+                        <option value="yyyy-mm-dd">yyyy-mm-dd</option>
+                        <option value="yyyy/mm/dd">yyyy/mm/dd</option>
+                        <option value="yyyy年mm月dd日">yyyy年mm月dd日</option>
+                    </select>
+                </div>
+            </div>
+        </section>
+    </div>
+
+    <div class="notice notice--info hidden" id="notice"></div>
+    <div class="notice notice--ok hidden" id="summary"></div>
+</div>
+
+<div class="dlg-foot">
+    <div class="dlg-foot-left" id="footLeft">就绪</div>
+    <div class="dlg-foot-right">
+        <label class="control" data-tip="勾选后直接写入计算好的静态值；不勾选则写入公式">
+            <input type="checkbox" id="optStatic">
+            <span>直接生成静态数值</span>
+        </label>
+        <button class="btn" id="btnReset">重置选择</button>
+        <button class="btn btn--primary" id="btnSubmit" disabled>执行</button>
+    </div>
+</div>
+
+<!-- wpsjs debug 模式下由 wpsjs 生成；发布环境该文件不存在，404 不影响原生 JSAPI -->
+<script type="text/javascript" src="../.debugTemp/wpsjsrpcsdk.js"></script>
+<script type="text/javascript" src="../js/log.js"></script>
+<script type="text/javascript" src="../js/store.js"></script>
+<script type="text/javascript" src="../js/api.js"></script>
+<script type="text/javascript" src="../js/tooltip.js"></script>
+<script type="text/javascript" src="../js/idcard.js"></script>
+<script type="text/javascript" src="dlg-idcard.js"></script>
+</body>
+</html>

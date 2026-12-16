@@ -1,0 +1,16 @@
+# 不发布的开发资料与临时文件
+/docs/
+/wpsjs-master/
+/test/
+/_temp/
+/.trae-html-share-packages/
+
+# 本地压缩包/备份（由 build/publish.ps1 在本地生成 dist/wps-office-tool.zip）
+*.rar
+*.zip
+
+# 系统与临时文件
+.DS_Store
+Thumbs.db
+*.log
+*.tmp

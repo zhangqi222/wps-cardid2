@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<customUI xmlns="http://schemas.microsoft.com/office/2006/01/customui" onLoad="OnAddinLoad">
+    <ribbon startFromScratch="false">
+        <tabs>
+            <tab id="tabWpsOfficeTool" label="办公工具">
+                <group id="grpMain" label="常用">
+                    <button id="btnIdCard" label="身份证工具" onAction="OnAction" getImage="GetImage" size="large"/>
+                    <button id="btnLookup" label="数据获取工具" onAction="OnAction" getImage="GetImage" size="large"/>
+                    <button id="btnFreeze" label="固化数据" onAction="OnAction" getImage="GetImage" size="large"/>
+                </group>
+            </tab>
+        </tabs>
+    </ribbon>
+</customUI>

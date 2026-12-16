@@ -1,0 +1,166 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <title>数据获取工具</title>
+    <link rel="stylesheet" href="../css/dialog.css">
+</head>
+<body>
+<div class="dlg-head">
+    <div>
+        <span class="dlg-title">数据获取工具</span>
+        <span class="dlg-sub">模拟 VLOOKUP</span>
+    </div>
+</div>
+
+<div class="dlg-body">
+    <div class="stages">
+        <!-- 第一段：本表条件 -->
+        <section class="stage">
+            <div class="stage-head">
+                <span class="stage-num">1</span>
+                <span class="stage-title">本表（当前工作簿）</span>
+            </div>
+
+            <div class="field">
+                <div class="field-label" id="lblCond" data-tip="点击「选择」按钮，在表格中点选/拖拽条件区域（可选整列）">条件</div>
+                <div class="field-main">
+                    <div class="btn-row">
+                        <input class="field-input" id="condAddress" type="text" readonly placeholder="点「选择」后在表格中点选/拖拽" />
+                        <button class="btn btn--blue" id="btnPickCond" data-tip="用原生区域选择器点选/拖拽">选择</button>
+                    </div>
+                </div>
+            </div>
+
+            <div class="field">
+                <div class="field-label" id="lblCondValue" data-tip="当前条件单元格的值，用于在数据源中匹配">条件值</div>
+                <div class="field-main">
+                    <div class="field-value" id="condValue">—</div>
+                </div>
+            </div>
+        </section>
+
+        <span class="stage-arrow">
+            <svg width="22" height="12" viewBox="0 0 22 12" aria-hidden="true">
+                <path d="M1 6 H15" stroke="currentColor" stroke-width="1.4" fill="none" stroke-linecap="round"/>
+                <path d="M15 1.5 L21 6 L15 10.5 Z" fill="currentColor"/>
+            </svg>
+        </span>
+
+        <!-- 第二段：外部文件 -->
+        <section class="stage stage--focus">
+            <div class="stage-head">
+                <span class="stage-num">2</span>
+                <span class="stage-title">数据源（工作簿）</span>
+            </div>
+
+            <div class="field">
+                <div class="field-label">① 工作簿</div>
+                <div class="field-main">
+                    <select id="selWorkbook"></select>
+                </div>
+            </div>
+
+            <div class="field">
+                <div class="field-label">② 表名</div>
+                <div class="field-main">
+                    <select id="selSheet"></select>
+                </div>
+            </div>
+
+            <div class="field">
+                <div class="field-label" id="lblArea" data-tip="自动识别有数据的区域；识别失败请点「选择」在表格中框选">③ 数据区域</div>
+                <div class="field-main">
+                    <div class="btn-row">
+                        <input type="text" id="txtArea" class="mono field-input" readonly>
+                        <button class="btn btn--blue" id="btnPickArea" data-tip="在表格中框选数据区域">选择</button>
+                        <button class="btn btn--blue" id="btnRedetect" data-tip="重新自动识别数据区域">重新识别</button>
+                    </div>
+                </div>
+            </div>
+
+            <div class="field">
+                <div class="field-label" id="lblMatch" data-tip="数据源中用于匹配「条件」的列">④ 条件匹配列</div>
+                <div class="field-main">
+                    <select id="selMatch"></select>
+                </div>
+            </div>
+
+            <div class="field">
+                <div class="field-label" id="lblReturn" data-tip="匹配成功后返回的列">⑤ 返回列</div>
+                <div class="field-main">
+                    <select id="selReturn"></select>
+                </div>
+            </div>
+
+            <div class="preview" id="previewWrap">
+                <table id="previewTable"></table>
+            </div>
+        </section>
+
+        <span class="stage-arrow">
+            <svg width="22" height="12" viewBox="0 0 22 12" aria-hidden="true">
+                <path d="M1 6 H15" stroke="currentColor" stroke-width="1.4" fill="none" stroke-linecap="round"/>
+                <path d="M15 1.5 L21 6 L15 10.5 Z" fill="currentColor"/>
+            </svg>
+        </span>
+
+        <!-- 第三段：结果 -->
+        <section class="stage">
+            <div class="stage-head">
+                <span class="stage-num">3</span>
+                <span class="stage-title">结果</span>
+            </div>
+
+            <div class="field">
+                <div class="field-label" id="lblResult" data-tip="按当前条件试算得到的查询结果值（不是公式）">返回值</div>
+                <div class="field-main">
+                    <div class="field-value" id="resultValue">—</div>
+                </div>
+            </div>
+
+            <div class="field">
+                <div class="field-label" data-tip="将写入目标单元格的查找公式（INDEX+MATCH）">生成公式</div>
+                <div class="field-main">
+                    <div class="field-value field-value--muted" id="formulaText" style="font-size:11px">—</div>
+                </div>
+            </div>
+
+            <div class="field">
+                <div class="field-label" id="lblTgt" data-tip="点击「选择」按钮，在表格中点选一个单元格作为写入起点；程序会自动向下填充">写入位置</div>
+                <div class="field-main">
+                    <div class="btn-row">
+                        <input class="field-input" id="tgtAddress" type="text" readonly placeholder="点「选择」后在表格中点选/拖拽" />
+                        <button class="btn btn--blue" id="btnPickTgt" data-tip="用原生区域选择器点选一个单元格">选择</button>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </div>
+
+    <div class="notice notice--info hidden" id="notice"></div>
+    <div class="notice notice--ok hidden" id="summary"></div>
+</div>
+
+<div class="dlg-foot">
+    <div class="dlg-foot-left" id="footLeft">就绪</div>
+    <div class="dlg-foot-right">
+        <label class="control" data-tip="勾选后直接写入计算好的静态值；不勾选则写入可自动填充的公式">
+            <input type="checkbox" id="optStatic">
+            <span>直接生成静态数值</span>
+        </label>
+        <button class="btn" id="btnReset">重置</button>
+        <button class="btn btn--primary" id="btnSubmit" disabled>执行</button>
+    </div>
+</div>
+
+<!-- wpsjs debug 模式下由 wpsjs 生成；发布环境该文件不存在，404 不影响原生 JSAPI -->
+<script type="text/javascript" src="../.debugTemp/wpsjsrpcsdk.js"></script>
+<script type="text/javascript" src="../js/log.js"></script>
+<script type="text/javascript" src="../js/store.js"></script>
+<script type="text/javascript" src="../js/api.js"></script>
+<script type="text/javascript" src="../js/tooltip.js"></script>
+<script type="text/javascript" src="../js/lookup.js"></script>
+<script type="text/javascript" src="dlg-lookup.js"></script>
+</body>
+</html>
